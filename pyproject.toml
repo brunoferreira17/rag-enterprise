@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rag-enterprise"
+version = "0.1.0"
+description = "Enterprise-grade RAG system built for learning AI and Software Engineering."
+readme = "README.md"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.15.22",
+]
