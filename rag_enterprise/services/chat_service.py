@@ -1,6 +1,7 @@
 class ChatService:
 
-    def ask(self, question: str):
+    @staticmethod
+    def ask(question: str):
         return {
             "answer": f"You asked: {question}"
         }
