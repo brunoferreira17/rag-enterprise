@@ -5,17 +5,30 @@ build-backend = "hatchling.build"
 [project]
 name = "rag-enterprise"
 version = "0.1.0"
-description = "Enterprise-grade RAG system built for learning AI and Software Engineering."
+description="Enterprise-grade RAG system for learning AI and Software Engineering."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "alembic>=1.18.5",
+    "asyncpg>=0.31.0",
     "fastapi>=0.139.2",
+    "psycopg[binary]>=3.3.4",
     "pydantic>=2.13.4",
+    "pydantic-settings>=2.14.2",
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+    "sqlalchemy>=2.0.51",
     "uvicorn>=0.51.0",
 ]
 
+[dependency-groups]
+dev = [
+    "ruff>=0.15.22",
+    "pre-commit>=3.7.0",
+]
+
 [tool.ruff]
-line-length = 88
+line-length = 95
 target-version = "py312"
 
 [tool.ruff.lint]
@@ -23,9 +36,16 @@ select = [
     "E",
     "F",
     "I",
+    "UP",
+    "B",
 ]
 
-[dependency-groups]
-dev = [
-    "ruff>=0.15.22",
-]
+[tool.ruff.lint.isort]
+known-first-party = ["rag_enterprise"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Path"]

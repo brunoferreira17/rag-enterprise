@@ -1,7 +1,8 @@
 from fastapi import APIRouter
-from rag_enterprise.api.routes.root import router as root_router
-from rag_enterprise.api.routes.health import router as root_health
+
 from rag_enterprise.api.routes.chat import router as root_chat
+from rag_enterprise.api.routes.health import router as root_health
+from rag_enterprise.api.routes.root import router as root_router
 
 api_router = APIRouter()
 
